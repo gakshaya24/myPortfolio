@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Akshaya | Portfolio</title>
+  <style>
+    /* Reset & base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background: #121212;
+      color: #eee;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #222;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #ff6f61;
+      border-radius: 10px;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      background: #1f1f1f;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+      backdrop-filter: saturate(180%) blur(20px);
+    }
+    nav .logo {
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: #ff6f61;
+      letter-spacing: 2px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.3s ease;
+    }
+    nav .logo:hover {
+      transform: scale(1.1);
+      color: #ff856f;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+    nav ul li a {
+      color: #eee;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      position: relative;
+      padding: 5px 0;
+      transition: color 0.3s ease;
+    }
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: #ff6f61;
+      transition: width 0.3s ease;
+    }
+    nav ul li a:hover::after,
+    nav ul li a.active::after {
+      width: 100%;
+    }
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: #ff6f61;
+    }
+
+    /* Hero / Home */
+    #home {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      height: 100vh;
+      padding-left: 3rem;
+      background: linear-gradient(135deg, #ff6f61 0%, #d4463f 100%);
+      color: #fff;
+      clip-path: polygon(0 0, 100% 0, 100% 85vh, 0 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    #home h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: 3px;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+    }
+    #home p {
+      font-size: 1.25rem;
+      max-width: 600px;
+      margin-bottom: 2rem;
+      text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.2);
+    }
+    #home .btn-primary {
+      background: #fff;
+      color: #ff6f61;
+      font-weight: 700;
+      padding: 0.75rem 2rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: background 0.3s ease, color 0.3s ease;
+      box-shadow: 0 5px 15px rgba(255, 111, 97, 0.4);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    #home .btn-primary:hover {
+      background: #ff4e3a;
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(255, 78, 58, 0.7);
+    }
+
+    /* Sections */
+    section {
+      padding: 4rem 0 6rem;
+    }
+    section h2 {
+      font-size: 2.75rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #ff6f61;
+      letter-spacing: 3px;
+      font-weight: 700;
+    }
+    section p.section-subtitle {
+      text-align: center;
+      font-size: 1rem;
+      color: #aaa;
+      margin-bottom: 3rem;
+      letter-spacing: 1px;
+    }
+
+    /* About */
+    #about .content {
+      max-width: 800px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #ddd;
+      background: #222;
+      padding: 2rem 3rem;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(255, 111, 97, 0.1);
+      transition: transform 0.3s ease;
+    }
+    #about .content:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(255, 111, 97, 0.25);
+    }
+
+    /* Skills */
+    #skills .skills-grid {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 2rem;
+    }
+    #skills .skill {
+      background: #1f1f1f;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(255, 111, 97, 0.15);
+      text-align: center;
+      transition: transform 0.3s ease;
+      cursor: default;
+    }
+    #skills .skill:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 30px rgba(255, 111, 97, 0.35);
+    }
+    #skills .skill .skill-name {
+      margin-top: 1rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #ff6f61;
+    }
+    #skills .skill .progress {
+      position: relative;
+      background: #333;
+      border-radius: 8px;
+      height: 12px;
+      margin-top: 1rem;
+      overflow: hidden;
+    }
+    #skills .skill .progress .progress-bar {
+      height: 100%;
+      background: #ff6f61;
+      width: 0;
+      border-radius: 8px;
+      transition: width 1.5s ease-in-out;
+    }
+
+    /* Projects */
+    #projects .projects-grid {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    #projects .project-card {
+      background: #1f1f1f;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(255, 111, 97, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    #projects .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 40px rgba(255, 111, 97, 0.35);
+    }
+    #projects .project-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    #projects .project-card:hover img {
+      transform: scale(1.05);
+    }
+    #projects .project-content {
+      padding: 1.5rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    #projects .project-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ff6f61;
+      margin-bottom: 0.5rem;
+      flex-grow: 0;
+    }
+    #projects .project-desc {
+      flex-grow: 1;
+      font-size: 0.95rem;
+      color: #ccc;
+      margin-bottom: 1rem;
+    }
+    #projects .project-links a {
+      text-decoration: none;
+      color: #ff6f61;
+      font-weight: 600;
+      margin-right: 1rem;
+      transition: color 0.3s ease;
+    }
+    #projects .project-links a:hover {
+      color: #ff856f;
+    }
+
+    /* Contact */
+    #contact form {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #222;
+      padding: 2.5rem 3rem;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(255, 111, 97, 0.15);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    #contact form label {
+      color: #ddd;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+    #contact form input,
+    #contact form textarea {
+      padding: 0.75rem 1rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      resize: none;
+      background: #121212;
+      color: #eee;
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.7);
+      transition: box-shadow 0.3s ease;
+    }
+    #contact form input:focus,
+    #contact form textarea:focus {
+      outline: none;
+      box-shadow: 0 0 12px #ff6f61;
+      background: #1b1b1b;
+    }
+    #contact form button {
+      background: #ff6f61;
+      color: #fff;
+      font-weight: 700;
+      padding: 0.85rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      letter-spacing: 1.5px;
+      transition: background 0.3s ease;
+      box-shadow: 0 8px 20px rgba(255, 111, 97, 0.5);
+    }
+    #contact form button:hover {
+      background: #e8564b;
+      box-shadow: 0 12px 30px rgba(232, 86, 75, 0.7);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: #1f1f1f;
+      color: #555;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav ul {
+        gap: 1rem;
+      }
+      #home {
+        padding-left: 1.5rem;
+      }
+      #home h1 {
+        font-size: 2.8rem;
+      }
+      #home p {
+        font-size: 1rem;
+      }
+      #skills .skills-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      }
+    }
+    @media (max-width: 480px) {
+      nav {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      #projects .project-card img {
+        height: 140px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo" tabindex="0" role="button" aria-label="Go to home">Akshaya</div>
+    <ul>
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="home" aria-label="Home section">
+    <h1>Hi, I'm Akshaya</h1>
+    <p>Creative web developer passionate about crafting beautiful and performant websites.</p>
+    <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });" aria-label="Contact me">Contact Me</button>
+  </section>
+
+  <section id="about" aria-label="About section" tabindex="0">
+    <h2>About Me</h2>
+    <p class="section-subtitle">Learn more about who I am and what I do.</p>
+    <div class="content">
+      <p>
+        I'm Akshaya, a dedicated front-end developer specializing in creating stunning user interfaces and seamless user experiences. With a strong foundation in HTML, CSS, and JavaScript, I bring creative ideas to life and focus on responsive, accessible design.
+      </p>
+      <p>
+        Beyond coding, I enjoy exploring the latest design trends and continuously improving my skills through real-world projects and collaborations.
+      </p>
+    </div>
+  </section>
+
+  <section id="skills" aria-label="Skills section" tabindex="0">
+    <h2>Skills</h2>
+    <p class="section-subtitle">Technologies and tools I excel in.</p>
+    <div class="skills-grid">
+      <div class="skill" tabindex="0" aria-label="HTML skill with 90 percent proficiency">
+        <div class="skill-name">HTML</div>
+        <div class="progress"><div class="progress-bar" style="width: 90%;"></div></div>
+      </div>
+      <div class="skill" tabindex="0" aria-label="CSS skill with 85 percent proficiency">
+        <div class="skill-name">CSS</div>
+        <div class="progress"><div class="progress-bar" style="width: 85%;"></div></div>
+      </div>
+      <div class="skill" tabindex="0" aria-label="JavaScript skill with 80 percent proficiency">
+        <div class="skill-name">JavaScript</div>
+        <div class="progress"><div class="progress-bar" style="width: 80%;"></div></div>
+      </div>
+      <div class="skill" tabindex="0" aria-label="React skill with 70 percent proficiency">
+        <div class="skill-name">React</div>
+        <div class="progress"><div class="progress-bar" style="width: 70%;"></div></div>
+      </div>
+      <div class="skill" tabindex="0" aria-label="Git skill with 75 percent proficiency">
+        <div class="skill-name">Git</div>
+        <div class="progress"><div class="progress-bar" style="width: 75%;"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" aria-label="Projects section" tabindex="0">
+    <h2>Projects</h2>
+    <p class="section-subtitle">Some of my recent works.</p>
+    <div class="projects-grid">
+      <article class="project-card" tabindex="0" aria-label="Project: Portfolio Website">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80" alt="Portfolio website screenshot" />
+        <div class="project-content">
+          <h3 class="project-title">Portfolio Website</h3>
+          <p class="project-desc">A fully responsive and modern portfolio website showcasing my skills and projects.</p>
+          <div class="project-links">
+            <a href="https://github.com/akshaya/portfolio" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository for portfolio website">GitHub</a>
+            <a href="https://akshaya.dev" target="_blank" rel="noopener noreferrer" aria-label="Live demo of portfolio website">Live Demo</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card" tabindex="0" aria-label="Project: E-commerce Store">
+        <img src="https://images.unsplash.com/photo-1519337265831-281ec6cc8514?auto=format&fit=crop&w=600&q=80" alt="E-commerce store screenshot" />
+        <div class="project-content">
+          <h3 class="project-title">E-commerce Store</h3>
+          <p class="project-desc">An online store built with React and Redux, featuring product filters and a cart system.</p>
+          <div class="project-links">
+            <a href="https://github.com/akshaya/ecommerce" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository for e-commerce store">GitHub</a>
+            <a href="https://akshaya-store.com" target="_blank" rel="noopener noreferrer" aria-label="Live
